@@ -1,0 +1,183 @@
+<!DOCTYPE html> <!-- HTML5 belge türünü belirtir. -->
+<html lang="tr"> <!-- Sayfanın dilinin Türkçe olduğunu tarayıcıya ve arama motorlarına bildirir. -->
+<head> <!-- Sayfa ayarlarının bulunduğu bölüm başlar. -->
+    <meta charset="UTF-8"> <!-- Türkçe karakterlerin doğru görünmesini sağlar. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Sayfanın telefon ve tablet ekranlarına uyum sağlamasına yardımcı olur. -->
+    <meta name="description" content="NOVA uzay keşif projeleri ve geleceğin teknolojileri."> <!-- Arama motorlarına sayfanın kısa açıklamasını verir. -->
+    <title>NOVA | Yıldızlar Arası Keşif</title> <!-- Tarayıcı sekmesinde görünen sayfa başlığını belirler. -->
+    <link rel="stylesheet" href="style.css"> <!-- Bu HTML dosyasına tasarım dosyası olan style.css dosyasını bağlar. -->
+</head> <!-- Sayfa ayarları bölümü biter. -->
+<body> <!-- Kullanıcının ekranda gördüğü tüm içerik burada bulunur. -->
+
+    <!-- ÜST MENÜ: Sayfanın logosunu ve diğer bölümlere giden bağlantıları içerir. -->
+    <header> <!-- Sayfanın üst başlık alanını belirtir. -->
+        <div class="container navbar"> <!-- İçeriği ortalar ve menü elemanlarını yan yana dizer. -->
+            <a href="#anasayfa" class="logo">NOVA</a> <!-- Logoya tıklanınca ana sayfa bölümüne gider. -->
+
+            <nav> <!-- Sayfa içi gezinme bağlantılarını gruplar. -->
+                <a href="#anasayfa">Ana Sayfa</a> <!-- id'si anasayfa olan bölüme gider. -->
+                <a href="#projeler">Projeler</a> <!-- id'si projeler olan bölüme gider. -->
+                <a href="#hakkimizda">Hakkımızda</a> <!-- id'si hakkimizda olan bölüme gider. -->
+                <a href="#sss">SSS</a> <!-- Sıkça sorulan sorular bölümüne gider. -->
+                <a href="#iletisim">İletişim</a> <!-- İletişim bölümüne gider. -->
+            </nav> <!-- Gezinme menüsü biter. -->
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Açık Tema</button> <!-- Tema değiştirme düğmesi. -->
+        </div> <!-- Menü içeriğini tutan kapsayıcı biter. -->
+    </header> <!-- Üst başlık alanı biter. -->
+
+    <main> <!-- Sayfanın ana içeriğini belirtir; header ve footer dışındaki temel içerikler burada yer alır. -->
+        <!-- KARŞILAMA ALANI: Ziyaretçiye sitenin konusunu tanıtır. -->
+        <section class="hero" id="anasayfa"> <!-- Ana sayfa/karşılama bölümünü oluşturur; id menü bağlantısı için kullanılır. -->
+            <div class="container"> <!-- İçeriğin genişliğini sınırlar ve ortalar. -->
+                <p class="small-title">NOVA / YILDIZLAR ARASI KEŞİF</p> <!-- Küçük üst başlık metnini gösterir. -->
+                <h1>UZAYI KEŞFET.<br>SINIRLARI AŞ.</h1> <!-- Sayfanın en önemli başlığını gösterir; br alt satıra geçirir. -->
+                <p class="hero-text"> <!-- Karşılama alanındaki açıklama metnini tutar. -->
+                    Geleceğin keşif teknolojileriyle bilinmeyene doğru
+                    yeni bir yolculuğa çık.
+                </p> <!-- Açıklama metni biter. -->
+                <a href="#kesif" class="button">Projeleri İncele</a> <!-- Tıklanınca yıldızlı gemi keşif alanına götürür. -->
+            </div> <!-- Karşılama içeriği kapsayıcısı biter. -->
+        </section> <!-- Karşılama bölümü biter. -->
+
+
+
+        <!-- YILDIZLI GEMİ KEŞFİ: Yıldız seçilince rastgele bir gerçek gemi türü gösterilir. -->
+        <section class="discovery container" id="kesif">
+            <div class="discovery-heading">
+                <p class="small-title">NOVA / ROTA KEŞFİ</p>
+                <h2>Bir yıldız seç, bir gemi keşfet.</h2>
+                <p class="section-text">Haritadaki yıldızlardan birine tıkla. Her seçimde karşına rastgele bir deniz aracı çıkacak.</p>
+            </div>
+
+            <div class="discovery-layout">
+                <div class="star-map" id="star-map" aria-label="Tıklanabilir yıldız haritası">
+                    <span class="map-caption">ROTA HARİTASI · 18 KEŞİF NOKTASI</span>
+                    <!-- Yıldız butonları JavaScript ile bu alana eklenir. -->
+                </div>
+
+                <div class="ship-area" aria-live="polite">
+                    <div class="ship-empty" id="ship-empty">
+                        <span class="ship-empty-icon" aria-hidden="true">✦</span>
+                        <h3>Keşif bekleniyor</h3>
+                        <p>Bir yıldız seçtiğinde rastgele bir gemi burada belirecek.</p>
+                    </div>
+                    <div id="ship-result" hidden></div>
+                    <div class="ship-detail" id="ship-detail" hidden></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJELER: Üç proje kartını gösterir. -->
+        <section class="projects container" id="projeler"> <!-- Projeler bölümünü oluşturur; container genişliği düzenler. -->
+            <h2>Keşif Projelerimiz</h2> <!-- Projeler bölümünün başlığıdır. -->
+            <p class="section-text">Uzay yolculuğunu mümkün kılan çalışmalarımızı incele.</p> <!-- Bölüm başlığının altındaki kısa açıklamadır. -->
+
+            <div class="card-grid"> <!-- Kartları CSS Grid ile sütunlar halinde dizer. -->
+                <article class="card"> <!-- Birinci proje kartını bağımsız içerik olarak tanımlar. -->
+                    <figure> <!-- Görseli ve görsel açıklamasını bir arada tutar. -->
+                        <img src="assets/yuk.webp"
+                             alt="Açık denizde ilerleyen konteyner gemisi"> <!-- Görsel dosyasını gösterir; alt metni görsel yüklenmezse veya ekran okuyucu kullanılırsa açıklama sağlar. -->
+                        <figcaption>Konteyner gemisi</figcaption> <!-- Görselin altında kısa açıklama gösterir. -->
+                    </figure> <!-- Görsel grubu biter. -->
+                    <div class="card-content"> <!-- Kartın başlık ve açıklama metinlerini gruplar. -->
+                        <h3>Kuzey Işığı</h3> <!-- Birinci projenin adını gösterir. -->
+                        <p>Uzun mesafeli deniz taşımacılığında kullanılan konteyner gemisi.</p> <!-- Birinci projenin kısa açıklamasıdır. -->
+                    </div> <!-- Kart metin alanı biter. -->
+                </article> <!-- Birinci proje kartı biter. -->
+
+                <article class="card"> <!-- İkinci proje kartını oluşturur. -->
+                    <figure> <!-- İkinci kartın görsel ve açıklama grubudur. -->
+                        <img src="assets/images.jpg"
+                             alt="Denizde yelken açan yelkenli tekne"> <!-- İkinci görseli yükler ve erişilebilir açıklama sağlar. -->
+                        <figcaption>Yelkenli</figcaption> <!-- İkinci görselin kısa açıklamasıdır. -->
+                    </figure> <!-- Görsel grubu biter. -->
+                    <div class="card-content"> <!-- İkinci kartın metinlerini gruplar. -->
+                        <h3>Mavi Ufuk</h3> <!-- İkinci projenin başlığıdır. -->
+                        <p>Rüzgâr gücüyle ilerleyen, açık deniz yolculuklarına uygun yelkenli.</p> <!-- İkinci projenin açıklamasıdır. -->
+                    </div> <!-- Kart metin alanı biter. -->
+                </article> <!-- İkinci proje kartı biter. -->
+
+                <article class="card"> <!-- Üçüncü proje kartını oluşturur. -->
+                    <figure> <!-- Üçüncü kartın görsel ve açıklama grubudur. -->
+                        <img src="assets/feribot.jpg"
+                             alt="Denizde yol alan yolcu feribotu"> <!-- Üçüncü görseli yükler ve erişilebilir açıklama sağlar. -->
+                        <figcaption>Yolcu feribotu</figcaption> <!-- Üçüncü görselin kısa açıklamasıdır. -->
+                    </figure> <!-- Görsel grubu biter. -->
+                        <h3>Mavi Hat</h3> <!-- Üçüncü projenin başlığıdır. -->
+                        <p>Yolcuları ve araçları iki kıyı arasında taşıyan feribot.</p> <!-- Üçüncü projenin açıklamasıdır. -->
+                    </div> <!-- Kart metin alanı biter. -->
+                </article> <!-- Üçüncü proje kartı biter. -->
+            </div> <!-- Kartları tutan Grid alanı biter. -->
+        </section> <!-- Projeler bölümü biter. -->
+
+        <!-- HAKKIMIZDA: Projenin/site markasının tanıtımını içerir. -->
+        <section class="about" id="hakkimizda"> <!-- Hakkımızda bölümünü tanımlar. -->
+            <div class="container"> <!-- İçeriği ortalar ve genişliğini sınırlar. -->
+                <h2>Hakkımızda</h2> <!-- Bölüm başlığıdır. -->
+                <p> <!-- NOVA hakkında açıklama metnini başlatır. -->
+                    NOVA, insanlığın keşif tutkusunu teknolojiyle birleştiren
+                    hayali bir uzay araştırma girişimidir. Amacımız bilinmeyeni
+                    anlaşılır, keşfi ise herkes için ulaşılabilir kılmaktır.
+                </p> <!-- Hakkımızda metni biter. -->
+            </div> <!-- İçerik kapsayıcısı biter. -->
+        </section> <!-- Hakkımızda bölümü biter. -->
+
+        <!-- SIKÇA SORULAN SORULAR: Ziyaretçilerin temel sorularını cevaplar. -->
+        <section class="faq container" id="sss"> <!-- SSS bölümünü oluşturur ve menüden ulaşılmasını sağlar. -->
+            <h2>Sıkça Sorulan Sorular</h2> <!-- SSS bölümünün başlığıdır. -->
+
+            <article class="faq-item"> <!-- İlk soru-cevap kutusu. -->
+                <button type="button" class="faq-question" aria-expanded="false">NOVA hangi alanda çalışıyor?</button>
+                <p class="faq-answer" hidden>Uzay araştırmaları, keşif araçları ve görev teknolojileri üzerine odaklanır.</p>
+            </article>
+            <article class="faq-item"> <!-- İkinci soru-cevap kutusu. -->
+                <button type="button" class="faq-question" aria-expanded="false">Projeler nasıl takip edilebilir?</button>
+                <p class="faq-answer" hidden>Projeler bölümünden çalışmalarımızın genel tanımlarını inceleyebilirsin.</p>
+            </article>
+            <article class="faq-item"> <!-- Üçüncü soru-cevap kutusu. -->
+                <button type="button" class="faq-question" aria-expanded="false">NOVA ile nasıl iletişime geçebilirim?</button>
+                <p class="faq-answer" hidden>Aşağıdaki iletişim formunu kullanabilirsin.</p>
+            </article>
+        </section> <!-- SSS bölümü biter. -->
+
+        <!-- İLETİŞİM FORMU: Kullanıcıdan ad, e-posta ve mesaj bilgisi alır. -->
+        <section class="contact" id="iletisim"> <!-- İletişim bölümünü oluşturur. -->
+            <div class="container"> <!-- İçeriği ortalar. -->
+                <h2>İletişime Geç</h2> <!-- İletişim bölümünün başlığıdır. -->
+                <p class="section-text">Soruların veya proje önerilerin için bize ulaş.</p> <!-- Formun ne amaçla kullanılacağını açıklar. -->
+
+                <form id="contact-form" action="islem.php" method="POST" novalidate>
+                    <label for="name">Ad Soyad</label>
+                    <input type="text" id="name" name="name" placeholder="Adını yaz" required>
+                    <label for="email">E-posta</label>
+                    <input type="email" id="email" name="email" placeholder="E-posta adresin" required>
+                    <label for="topic">Konu</label>
+                    <select id="topic" name="topic" required>
+                        <option value="">Bir konu seç</option>
+                        <option value="Yeni rota önerisi">Yeni rota önerisi</option>
+                        <option value="Proje iş birliği">Proje iş birliği</option>
+                        <option value="Geri bildirim">Geri bildirim</option>
+                    </select>
+                    <label for="message">Mesajın</label>
+                    <textarea id="message" name="message" rows="5" placeholder="Mesajını yaz" required></textarea>
+                    <div id="form-errors" class="form-errors" role="alert" aria-live="polite"></div>
+                    <button type="submit">Mesaj Gönder</button>
+                </form>
+                <p class="form-note">Form gönderildiğinde bilgiler PHP ile işlenir ve kayıt altına alınır.</p> <!-- Formun neden gerçek mesaj göndermediğini açıklar. -->
+            </div> <!-- İletişim içeriği kapsayıcısı biter. -->
+        </section> <!-- İletişim bölümü biter. -->
+    </main> <!-- Ana içerik alanı biter. -->
+
+    <!-- ALT BİLGİ: Sayfanın sonunda marka ve iletişim bilgileri yer alır. -->
+    <footer> <!-- Sayfanın alt bilgi alanını belirtir. -->
+        <div class="container"> <!-- Alt bilgi içeriğini ortalar. -->
+            <h2 class="footer-logo">NOVA</h2> <!-- Alt bölümde marka adını gösterir. -->
+            <p>Yıldızlar arası keşif — geleceğe açılan yolculuk.</p> <!-- Marka sloganını gösterir. -->
+            <address>İzmir, Türkiye · info@nova.example</address> <!-- İletişim/adres bilgisini semantik olarak belirtir. -->
+            <p class="copyright">© 2026 NOVA. Tüm hakları saklıdır.</p> <!-- Telif hakkı bilgisini gösterir. -->
+        </div> <!-- Alt bilgi kapsayıcısı biter. -->
+    </footer> <!-- Alt bilgi alanı biter. -->
+
+<script src="script.js"></script> <!-- Sayfanın etkileşimli JavaScript özelliklerini yükler. -->
+</body> <!-- Görünen sayfa içeriği biter. -->
+</html> <!-- HTML belgesi biter. -->

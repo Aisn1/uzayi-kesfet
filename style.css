@@ -1,0 +1,413 @@
+/* GENEL AYARLAR: Bütün sayfanın temel görünümünü ve ortak ölçülerini belirler. */
+* { /* Yıldız seçicisi sayfadaki tüm HTML elemanlarını seçer. */
+    box-sizing: border-box; /* Padding ve border değerlerini elemanın toplam genişliğine dahil eder. */
+    margin: 0; /* Tarayıcının varsayılan dış boşluklarını sıfırlar. */
+    padding: 0; /* Tarayıcının varsayılan iç boşluklarını sıfırlar. */
+}
+
+html { /* HTML belgesinin tamamını hedefler. */
+    scroll-behavior: smooth; /* Menü bağlantılarına tıklanınca ilgili bölüme yumuşak kaydırma yapar. */
+}
+
+body { /* Sayfanın görünen ana gövdesini biçimlendirir. */
+    background-color: #07111f; /* Sayfanın genel arka plan rengini koyu lacivert yapar. */
+    color: #f4f7fb; /* Varsayılan yazı rengini açık beyaz yapar. */
+    font-family: Arial, sans-serif; /* Sayfada kullanılacak yazı tipini belirler. */
+    line-height: 1.6; /* Satırlar arasındaki dikey boşluğu ayarlar; metinleri okunaklı yapar. */
+}
+
+.container { /* container sınıfı verilen alanların ortak genişliğini ayarlar. */
+    width: 90%; /* Ekranın yüzde 90'ını kullanır; kenarlarda boşluk bırakır. */
+    max-width: 1100px; /* Çok geniş ekranlarda içeriğin 1100 pikselden fazla büyümesini engeller. */
+    margin: auto; /* Sağ ve sol dış boşluğu eşitleyerek alanı ortalar. */
+}
+
+h2 { /* Sayfadaki ikinci seviye başlıkları seçer. */
+    font-size: 32px; /* Başlık yazı boyutunu 32 piksel yapar. */
+    margin-bottom: 15px; /* Başlığın altına 15 piksel boşluk bırakır. */
+}
+
+.section-text { /* Bölüm başlıklarının altındaki kısa açıklamaları seçer. */
+    color: #a9b9c9; /* Açıklama yazılarını daha soluk mavi-gri yapar. */
+    margin-bottom: 30px; /* Açıklamanın altına 30 piksel boşluk ekler. */
+}
+
+/* ÜST MENÜ: Logo ve navigasyon bağlantılarının tasarımını belirler. */
+header { /* Sayfanın en üstündeki header alanını seçer. */
+    background-color: #091827; /* Üst menünün arka planını koyu lacivert yapar. */
+    padding: 20px 0; /* Üst ve alt tarafa 20 piksel iç boşluk verir; sağ-sol boşluk eklemez. */
+}
+
+.navbar { /* Logo ve nav elemanlarının bulunduğu kapsayıcıyı seçer. */
+    display: flex; /* İçindeki elemanları esnek kutu düzeninde yan yana dizer. */
+    justify-content: space-between; /* Logo ile menüyü iki uca yerleştirir. */
+    align-items: center; /* Elemanları dikey yönde ortalar. */
+    gap: 20px; /* Elemanlar arasında en az 20 piksel boşluk bırakır. */
+}
+
+.logo,
+.footer-logo { /* Hem üstteki hem alttaki NOVA yazısını birlikte seçer. */
+    color: #59d7e8; /* Logo rengini turkuaz yapar. */
+    font-size: 28px; /* Logo yazısının boyutunu 28 piksel yapar. */
+    font-weight: bold; /* Logo yazısını kalın gösterir. */
+    text-decoration: none; /* Logo bağlantısının alt çizgisini kaldırır. */
+}
+
+nav { /* Menü bağlantılarını kapsayan nav elemanını seçer. */
+    display: flex; /* Menü bağlantılarını yan yana dizer. */
+    gap: 25px; /* Menü bağlantıları arasında 25 piksel boşluk bırakır. */
+    flex-wrap: wrap; /* Yer kalmazsa bağlantıların alt satıra geçmesine izin verir. */
+}
+
+nav a { /* Menü içindeki tüm bağlantıları seçer. */
+    color: #f4f7fb; /* Menü yazılarını açık renkte gösterir. */
+    text-decoration: none; /* Bağlantıların alt çizgisini kaldırır. */
+}
+
+nav a:hover { /* Fare menü bağlantısının üzerine geldiğinde uygulanır. */
+    color: #59d7e8; /* Üzerine gelinen bağlantıyı turkuaz yapar. */
+}
+
+/* HERO: Ana sayfanın ilk karşılama alanını biçimlendirir. */
+.hero { /* hero sınıfına sahip karşılama bölümünü seçer. */
+    background-color: #0a1b2d; /* Karşılama alanının arka plan rengini belirler. */
+    padding: 100px 0; /* Üst ve alt tarafa 100 piksel boşluk vererek alanı genişletir. */
+}
+
+.small-title { /* Hero alanındaki küçük üst başlığı seçer. */
+    color: #59d7e8; /* Küçük başlığı turkuaz renkte gösterir. */
+    font-size: 13px; /* Yazı boyutunu 13 piksel yapar. */
+    margin-bottom: 15px; /* Altına 15 piksel boşluk ekler. */
+}
+
+.hero h1 { /* Sadece hero bölümünün ana başlığını seçer. */
+    font-size: 56px; /* Ana başlığın yazı boyutunu 56 piksel yapar. */
+    line-height: 1.15; /* Başlık satırlarının birbirine yakın durmasını sağlar. */
+    margin-bottom: 20px; /* Başlığın altına 20 piksel boşluk bırakır. */
+}
+
+.hero-text { /* Hero bölümündeki açıklama paragrafını seçer. */
+    color: #a9b9c9; /* Açıklama yazısını açık mavi-gri yapar. */
+    font-size: 19px; /* Açıklamanın yazı boyutunu 19 piksel yapar. */
+    max-width: 550px; /* Açıklama satırlarının çok uzamasını engeller. */
+    margin-bottom: 25px; /* Açıklamanın altına 25 piksel boşluk ekler. */
+}
+
+.button,
+form button { /* Hero bağlantısını ve form butonunu ortak biçimlendirir. */
+    display: inline-block; /* Elemanın satır içinde durmasını ve genişlik/yükseklik almasını sağlar. */
+    background-color: #59d7e8; /* Buton arka planını turkuaz yapar. */
+    color: #07111f; /* Buton yazısını koyu lacivert yapar. */
+    border: none; /* Varsayılan kenarlığı kaldırır. */
+    border-radius: 25px; /* Köşeleri yuvarlayarak kapsül görünümü verir. */
+    padding: 12px 22px; /* Üst-alt 12, sağ-sol 22 piksel iç boşluk verir. */
+    font-size: 15px; /* Buton yazı boyutunu belirler. */
+    font-weight: bold; /* Buton yazısını kalın yapar. */
+    text-decoration: none; /* Bağlantı butonunun alt çizgisini kaldırır. */
+    cursor: pointer; /* Fare üzerine geldiğinde tıklanabilir imleç gösterir. */
+}
+
+.button:hover,
+form button:hover { /* Fare butonların üzerine geldiğinde çalışır. */
+    background-color: #8ce8f2; /* Buton arka planını daha açık turkuaz yapar. */
+}
+
+/* PROJE KARTLARI: Proje kutularının Grid düzenini ve görünümünü belirler. */
+.projects { /* Projeler bölümünü seçer. */
+    padding-top: 80px; /* Bölümün üstüne 80 piksel boşluk ekler. */
+    padding-bottom: 80px; /* Bölümün altına 80 piksel boşluk ekler. */
+}
+
+.card-grid { /* Proje kartlarının bulunduğu alanı seçer. */
+    display: grid; /* Kartları CSS Grid düzenine geçirir. */
+    grid-template-columns: repeat(3, 1fr); /* Eşit genişlikte 3 sütun oluşturur. */
+    gap: 22px; /* Kartların arasında 22 piksel boşluk bırakır. */
+}
+
+.card { /* Her bir proje kartını seçer. */
+    background-color: #10243a; /* Kartın arka planını lacivert yapar. */
+    border: 1px solid #24415b; /* Kartın çevresine 1 piksel kenarlık ekler. */
+    border-radius: 15px; /* Kart köşelerini yuvarlar. */
+    overflow: hidden; /* Kart dışına taşan görsel veya içerikleri gizler. */
+}
+
+.card figure { /* Kart içindeki figure görsel grubunu seçer. */
+    margin: 0; /* Figure etiketinin varsayılan dış boşluğunu kaldırır. */
+}
+
+.card img { /* Kartların içindeki görselleri seçer. */
+    display: block; /* Görselin altındaki istenmeyen satır boşluğunu engeller. */
+    width: 100%; /* Görselin kartın tüm genişliğini kaplamasını sağlar. */
+    height: 180px; /* Görsel yüksekliğini 180 piksel olarak sabitler. */
+    object-fit: cover; /* Görseli oranını bozmadan alanı dolduracak şekilde kırpar. */
+}
+
+.card figcaption { /* Görsel altı açıklama metinlerini seçer. */
+    color: #59d7e8; /* Açıklama rengini turkuaz yapar. */
+    font-size: 12px; /* Açıklama yazısını küçük gösterir. */
+    padding: 8px 18px 0; /* Üstten 8, sağ-sol 18 piksel boşluk verir; alttan boşluk vermez. */
+}
+
+.card-content { /* Kartların başlık ve açıklama metin alanını seçer. */
+    padding: 15px 18px 22px; /* Üstten 15, sağ-sol 18, alttan 22 piksel iç boşluk verir. */
+}
+
+.card h3 { /* Kart başlıklarını seçer. */
+    margin-bottom: 8px; /* Başlığın altına 8 piksel boşluk ekler. */
+}
+
+.card p { /* Kart açıklama paragraflarını seçer. */
+    color: #a9b9c9; /* Açıklama metnini açık mavi-gri yapar. */
+}
+
+/* HAKKIMIZDA: Tanıtım bölümünün görünümünü ayarlar. */
+.about { /* about sınıfına sahip bölümü seçer. */
+    background-color: #0c1b2b; /* Bölümün arka plan rengini belirler. */
+    padding: 75px 0; /* Üst ve alt tarafa 75 piksel iç boşluk ekler. */
+}
+
+.about p { /* Hakkımızda bölümündeki paragrafı seçer. */
+    color: #a9b9c9; /* Paragraf yazısını açık mavi-gri yapar. */
+    max-width: 850px; /* Paragrafın satır uzunluğunu sınırlar. */
+}
+
+/* SSS: Sıkça sorulan sorular kutularını biçimlendirir. */
+.faq { /* SSS bölümünün tamamını seçer. */
+    padding-top: 75px; /* Bölümün üstüne boşluk ekler. */
+    padding-bottom: 75px; /* Bölümün altına boşluk ekler. */
+}
+
+.faq-item { /* Her soru-cevap kutusunu seçer. */
+    background-color: #10243a; /* Soru kutusunun arka planını belirler. */
+    border-radius: 12px; /* Soru kutusunun köşelerini yuvarlar. */
+    padding: 20px; /* Kutunun içindeki yazılara her taraftan 20 piksel boşluk verir. */
+    margin-top: 15px; /* Her soru kutusunun üstüne 15 piksel boşluk ekler. */
+}
+
+.faq-item p { /* Soru kutularındaki cevap paragraflarını seçer. */
+    color: #a9b9c9; /* Cevap metnini açık mavi-gri yapar. */
+    margin-top: 8px; /* Soruyla cevap arasında boşluk bırakır. */
+}
+
+/* İLETİŞİM: Form alanının arka planını ve giriş kutularını tasarlar. */
+.contact { /* İletişim bölümünü seçer. */
+    background-color: #0c1b2b; /* İletişim alanının arka plan rengini belirler. */
+    padding: 75px 0; /* Üst ve alt tarafa 75 piksel boşluk ekler. */
+}
+
+form { /* Form etiketini ve içindeki alanları seçer. */
+    background-color: #10243a; /* Formun arka planını belirler. */
+    max-width: 700px; /* Formun genişliğini en fazla 700 piksel yapar. */
+    padding: 25px; /* Formun içindeki elemanların çevresine boşluk ekler. */
+    border-radius: 15px; /* Formun köşelerini yuvarlar. */
+}
+
+form label { /* Form etiketlerini (Ad Soyad, E-posta vb.) seçer. */
+    display: block; /* Her etiketi ayrı satırda gösterir. */
+    color: #59d7e8; /* Etiket yazılarını turkuaz yapar. */
+    margin-bottom: 7px; /* Etiket ile giriş kutusu arasında boşluk bırakır. */
+}
+
+form input,
+form textarea { /* Tek satırlık girişleri ve çok satırlı mesaj alanını birlikte seçer. */
+    display: block; /* Her giriş alanını ayrı satırda gösterir. */
+    width: 100%; /* Giriş alanını formun kullanılabilir genişliği kadar yapar. */
+    background-color: #172e45; /* Giriş alanlarının arka plan rengini belirler. */
+    color: white; /* Kullanıcının yazdığı metnin rengini beyaz yapar. */
+    border: 1px solid #31506a; /* Giriş alanlarının çevresine ince kenarlık ekler. */
+    border-radius: 7px; /* Giriş alanlarının köşelerini yuvarlar. */
+    padding: 13px; /* Yazı ile kutu kenarı arasında boşluk bırakır. */
+    margin-bottom: 18px; /* Giriş alanlarının altına boşluk ekler. */
+    font: inherit; /* Form alanlarının yazı tipini sayfanın genel yazı tipiyle aynı yapar. */
+}
+
+form textarea { /* Sadece çok satırlı mesaj kutusunu seçer. */
+    resize: vertical; /* Kullanıcının kutu yüksekliğini değiştirmesine izin verir; genişliğini değiştirmesini engeller. */
+}
+
+.form-note { /* Formun altındaki bilgilendirme notunu seçer. */
+    color: #a9b9c9; /* Not yazısını açık mavi-gri yapar. */
+    font-size: 12px; /* Not yazısını küçük gösterir. */
+    margin-top: 12px; /* Form ile not arasında boşluk bırakır. */
+}
+
+/* FOOTER: Sayfanın en altındaki bilgi alanını biçimlendirir. */
+footer { /* footer etiketini seçer. */
+    background-color: #06101b; /* Alt bilgi alanının arka planını koyu yapar. */
+    padding: 35px 0; /* Üst ve alt tarafa 35 piksel boşluk ekler. */
+}
+
+.footer-logo { /* Alt bölümdeki NOVA logosunu seçer. */
+    margin-bottom: 8px; /* Logo ile altındaki metin arasında boşluk bırakır. */
+}
+
+footer p,
+footer address { /* Footer içindeki paragraf ve adres bilgisini birlikte seçer. */
+    color: #a9b9c9; /* Yazı rengini açık mavi-gri yapar. */
+    font-style: normal; /* address etiketinin varsayılan italik görünümünü kaldırır. */
+    margin-bottom: 8px; /* Her metnin altına boşluk ekler. */
+}
+
+.copyright { /* Telif hakkı metnini seçer. */
+    font-size: 12px; /* Telif yazısını küçük gösterir. */
+    margin-top: 15px; /* Üstündeki metinden uzaklaştırır. */
+}
+
+/* TABLET: Ekran genişliği 900 piksel veya daha az olduğunda devreye girer. */
+@media (max-width: 900px) { /* Tablet ve dar ekranlar için koşullu CSS kuralları başlar. */
+    .card-grid { /* Proje kartlarının sütun düzenini değiştirir. */
+        grid-template-columns: repeat(2, 1fr); /* Kartları 3 yerine 2 sütun halinde gösterir. */
+    }
+
+    .hero h1 { /* Karşılama başlığını seçer. */
+        font-size: 46px; /* Başlığı tablet ekranında küçültür. */
+    }
+
+    .navbar { /* Üst menü kapsayıcısını seçer. */
+        align-items: flex-start; /* Logo ve menüyü sol kenara hizalar. */
+        flex-direction: column; /* Logo ile menüyü alt alta dizer. */
+    }
+} /* Tablet kuralları biter. */
+
+/* MOBİL: Ekran genişliği 600 piksel veya daha az olduğunda devreye girer. */
+@media (max-width: 600px) { /* Telefon ekranları için özel CSS kuralları başlar. */
+    .container { /* Genel içerik kapsayıcısını seçer. */
+        width: 92%; /* Telefonda kenar boşluklarını biraz azaltır. */
+    }
+
+    nav { /* Menü bağlantılarının bulunduğu alanı seçer. */
+        gap: 12px; /* Menü bağlantıları arasındaki boşluğu azaltır. */
+    }
+
+    nav a { /* Menü bağlantılarını seçer. */
+        font-size: 14px; /* Telefon ekranında menü yazılarını küçültür. */
+    }
+
+    .hero { /* Karşılama alanını seçer. */
+        padding: 65px 0; /* Telefonda karşılama alanının üst-alt boşluğunu azaltır. */
+    }
+
+    .hero h1 { /* Ana başlığı seçer. */
+        font-size: 36px; /* Başlığı küçük ekrana sığacak şekilde küçültür. */
+    }
+
+    .hero-text { /* Karşılama açıklamasını seçer. */
+        font-size: 16px; /* Açıklama yazısını telefon için küçültür. */
+    }
+
+    .card-grid { /* Proje kartlarının Grid alanını seçer. */
+        grid-template-columns: 1fr; /* Kartları tek sütun halinde alt alta dizer. */
+    }
+
+    h2 { /* İkinci seviye başlıkları seçer. */
+        font-size: 27px; /* Bölüm başlıklarını telefon ekranında küçültür. */
+    }
+
+    .projects,
+    .faq,
+    .contact { /* Projeler, SSS ve iletişim bölümlerini birlikte seçer. */
+        padding-top: 50px; /* Bu bölümlerin üst boşluğunu azaltır. */
+        padding-bottom: 50px; /* Bu bölümlerin alt boşluğunu azaltır. */
+    }
+
+    form { /* İletişim formunu seçer. */
+        padding: 18px; /* Telefon ekranında formun iç boşluğunu azaltır. */
+    }
+} /* Mobil kuralları biter. */
+
+
+/* AŞAMA 3: JavaScript etkileşimleri ve form hata mesajları. */
+.theme-toggle { background: transparent; color: #80f2e7; border: 1px solid #80f2e7; border-radius: 6px; padding: 9px 13px; cursor: pointer; }
+.faq-question { width: 100%; padding: 0; border: 0; background: transparent; color: #80f2e7; text-align: left; font: inherit; font-weight: bold; cursor: pointer; }
+.faq-answer { margin-top: 12px; }
+.form-errors { grid-column: 1 / -1; color: #ff9d9d; font-size: 13px; line-height: 1.6; }
+.form-errors:empty { display: none; }
+/* Açık tema seçildiğinde renkleri değişkenler üzerinden günceller. */
+body.light-theme { background: #eef3fa; color: #17243b; }
+body.light-theme header, body.light-theme footer, body.light-theme .about, body.light-theme .contact { background: #dfe8f3; }
+body.light-theme .card, body.light-theme .faq-item, body.light-theme form { background: #ffffff; color: #17243b; }
+body.light-theme p, body.light-theme .section-text { color: #40516b; }
+body.light-theme nav a { color: #263b58; }
+body.light-theme input, body.light-theme textarea, body.light-theme select { background: #f5f8fc; color: #17243b; }
+@media (max-width: 600px) { .theme-toggle { align-self: flex-start; } }
+
+
+/* YILDIZLI GEMİ KEŞFİ: Etkileşimli rota haritası ve gemi kartı. */
+.discovery { padding-top: 75px; padding-bottom: 80px; }
+.discovery-heading { margin-bottom: 25px; }
+.discovery-heading h2 { margin-bottom: 10px; }
+.discovery-heading .section-text { max-width: 650px; }
+.discovery-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr); gap: 24px; align-items: stretch; }
+.star-map { position: relative; min-height: 390px; overflow: hidden; border: 1px solid #29435d; border-radius: 18px; background: radial-gradient(ellipse at 50% 48%, rgba(45, 91, 125, .42), transparent 55%), radial-gradient(circle at 20% 25%, rgba(91, 215, 232, .12), transparent 30%), #06101e; }
+.star-map::before, .star-map::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.star-map::before { opacity: .45; background-image: radial-gradient(#d9faff 1px, transparent 1.5px), radial-gradient(#9ab8e9 1px, transparent 1.5px); background-size: 57px 57px, 83px 83px; background-position: 0 0, 22px 31px; }
+.star-map::after { inset: 12% 9%; border: 1px solid rgba(128, 242, 231, .13); border-radius: 50%; transform: rotate(-18deg); }
+.map-caption { position: absolute; z-index: 1; top: 17px; left: 20px; color: #80f2e7; font-size: 10px; letter-spacing: 2px; }
+.map-star { position: absolute; z-index: 2; left: var(--x); top: var(--y); width: 30px; height: 30px; display: grid; place-items: center; transform: translate(-50%, -50%); border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+.map-star span { width: var(--star-size, 6px); height: var(--star-size, 6px); border-radius: 50%; background: #dffaff; box-shadow: 0 0 8px 3px rgba(128, 242, 231, .55), 0 0 18px rgba(128, 242, 231, .55); transition: transform .2s, box-shadow .2s; }
+.map-star:hover span, .map-star:focus-visible span, .map-star.is-selected span { transform: scale(1.8); background: #80f2e7; box-shadow: 0 0 10px 5px rgba(128, 242, 231, .7), 0 0 24px rgba(128, 242, 231, .65); }
+.map-star:focus-visible { outline: 2px solid #80f2e7; outline-offset: 1px; }
+.ship-area { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.ship-empty, .ship-result-card, .ship-detail { min-height: 100%; padding: 22px; border: 1px solid #29435d; border-radius: 18px; background: #0c1b2b; }
+.ship-empty { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.ship-empty-icon { color: #80f2e7; font-size: 38px; margin-bottom: 12px; }
+.ship-empty h3 { margin-bottom: 8px; }
+.ship-empty p, .ship-detail p { color: #a9b9c9; }
+.ship-result-card { width: 100%; display: block; padding: 0; overflow: hidden; text-align: left; color: inherit; cursor: pointer; transition: transform .2s, border-color .2s; }
+.ship-result-card:hover { transform: translateY(-3px); border-color: #80f2e7; }
+.ship-result-card img { display: block; width: 100%; height: 205px; object-fit: cover; background: #10243a; }
+.ship-card-copy { padding: 17px 19px 20px; }
+.ship-card-kicker { display: block; color: #80f2e7; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; }
+.ship-card-copy h3 { margin-bottom: 6px; font-size: 23px; }
+.ship-card-copy p { color: #a9b9c9; font-size: 14px; }
+.ship-card-hint { display: inline-block; margin-top: 13px; color: #80f2e7; font-size: 12px; font-weight: bold; }
+.ship-detail { min-height: 0; animation: detail-in .25s ease-out; }
+.ship-detail h3 { margin-bottom: 8px; color: #80f2e7; }
+.ship-detail p { margin-bottom: 10px; }
+.ship-detail .ship-specs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+.ship-specs span { padding: 6px 10px; border: 1px solid #31506a; border-radius: 20px; color: #d7e8f2; font-size: 12px; }
+@keyframes detail-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+[hidden] { display: none !important; }
+body.light-theme .star-map { background: radial-gradient(ellipse at 50% 48%, rgba(45, 91, 125, .3), transparent 55%), #142c43; }
+body.light-theme .ship-empty, body.light-theme .ship-result-card, body.light-theme .ship-detail { background: #fff; color: #17243b; }
+body.light-theme .ship-empty p, body.light-theme .ship-card-copy p, body.light-theme .ship-detail p { color: #40516b; }
+body.light-theme .ship-specs span { color: #263b58; border-color: #b7c8d9; }
+@media (max-width: 800px) { .discovery-layout { grid-template-columns: 1fr; } .star-map { min-height: 340px; } }
+@media (max-width: 600px) { .discovery { padding-top: 50px; padding-bottom: 50px; } .star-map { min-height: 300px; } .ship-result-card img { height: 180px; } }
+
+/* AÇIK TEMADA HERO ARKA PLAN VE YAZI DÜZELTMESİ */
+body.light-theme .hero {
+    background-color: #eef3fa;
+    color: #17243b;
+}
+
+body.light-theme .hero h1 {
+    color: #17243b;
+}
+
+body.light-theme .hero-text {
+    color: #40516b;
+}
+
+/* GALAXY ARKA PLAN GÖRSELİ */
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+/* Galaxy görselini yazıların arkasına yerleştirir */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background-image: url("assets/galaxy.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    opacity: 0.35;
+    z-index: -1;
+    pointer-events: none;
+}
